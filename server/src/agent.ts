@@ -44,7 +44,7 @@ export function getLlmConfig(): LlmConfig | null {
       provider: "gemini",
       baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
       apiKey: process.env.GEMINI_API_KEY,
-      model: process.env.LLM_MODEL || "gemini-2.0-flash",
+      model: process.env.LLM_MODEL || "gemini-3.8-flash",
       costPer1kInput: 0.0001,
       costPer1kOutput: 0.0004,
     };

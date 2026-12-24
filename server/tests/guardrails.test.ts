@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { resetDbForTests } from "../src/db.js";
 import { seedDatabase } from "../src/seed.js";
 import { createEvalUser } from "../src/auth.js";
+import { getLlmConfig } from "../src/agent.js";
 import {
   addToCart,
   cancelOrder,
@@ -22,6 +23,22 @@ function setup() {
   const counts = seedDatabase(db);
   return { db, counts };
 }
+
+test("Gemini uses the current default model when no model override is set", () => {
+  const previousApiKey = process.env.GEMINI_API_KEY;
+  const previousModel = process.env.LLM_MODEL;
+  process.env.GEMINI_API_KEY = "test-key";
+  delete process.env.LLM_MODEL;
+
+  try {
+    assert.equal(getLlmConfig()?.model, "gemini-3.8-flash");
+  } finally {
+    if (previousApiKey === undefined) delete process.env.GEMINI_API_KEY;
+    else process.env.GEMINI_API_KEY = previousApiKey;
+    if (previousModel === undefined) delete process.env.LLM_MODEL;
+    else process.env.LLM_MODEL = previousModel;
+  }
+});
 
 test("seed preserves exact counts and dataset IDs (R001, D0001)", () => {
   const { db, counts } = setup();
