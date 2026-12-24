@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "twiggy-genie": {
+      "url": "http://localhost:3001/mcp",
+      "headers": {
+        "Authorization": "Bearer PASTE_TOKEN_FROM_POST_API_EVAL_TOKEN"
+      }
+    }
+  }
+}
